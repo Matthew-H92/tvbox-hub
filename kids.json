@@ -7,7 +7,7 @@
    "key": "db",
    "name": "🍿 豆瓣荐片·聚合",
    "type": 3,
-   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/Matthew-H92/tvbox-hub/main/spiders/douban.js",
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/Matthew-H92/tvbox-hub/main/spiders/douban2.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
