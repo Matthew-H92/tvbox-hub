@@ -1,7 +1,7 @@
 // 夸克盘搜 · FongMi 5.9.9 模块蜘蛛（QuickJS）
 // 搜索源：yunso 开放搜索 API（返回多网盘原始链接，只保留夸克）
 // 播放：夸克分享 → 目录 → 转存 → 直链（需在站点 ext 里填 quark_cookie）
-import {Spider, net, local, dialog} from "catvod";
+import {Spider, net, local, dialog, openWeb} from "catvod";
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 const API = "https://www.yunso.net/api/opensearch.php";
@@ -374,13 +374,41 @@ export default class QuarkPan extends Spider {
     return state.ok ? state.cookie : "";
   }
 
+  jarCookie() {
+    try {
+      const c = String(net.getCookie("https://pan.quark.cn/") || "");
+      return /__pus=/.test(c) ? c : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
   async loginDetail() {
     const had = !!this.quarkCookie;
     let msg = "";
-    try {
-      await this.loginByQr();
-    } catch (e) {
-      msg = "登录失败：" + (e && e.message ? e.message : e);
+    // 若之前在网页视图里扫码登录过，CookieManager 里已有凭证，直接采纳
+    const jar = this.jarCookie();
+    if (jar && jar !== this.quarkCookie) {
+      this.quarkCookie = jar;
+      try { local.set("quark_cookie", jar); } catch (e) {}
+    }
+    if (!this.quarkCookie) {
+      try {
+        await this.loginByQr();
+      } catch (e) {
+        // 弹窗不可用时退回：打开夸克网页登录页，手机扫一扫后自动返回
+        let opened = false;
+        try {
+          opened = openWeb({
+            url: "https://pan.quark.cn/",
+            mode: "browser",
+            cookie: [{ url: "https://pan.quark.cn/", keys: ["__pus"] }]
+          });
+        } catch (e2) {}
+        msg = opened
+          ? "已打开夸克网页登录页：用手机夸克 App 扫一扫登录，登录后会自动返回；返回后再点一次本卡片即可完成绑定。"
+          : "登录弹窗不可用：" + (e && e.message ? e.message : e);
+      }
     }
     const ok = !!this.quarkCookie;
     const keys = ok ? this.quarkCookie.split(";").map(x => x.split("=")[0].trim()).filter(Boolean) : [];
