@@ -1,6 +1,6 @@
 {
  "wallpaper": "https://cdn.jsdelivr.net/gh/Matthew-H92/tvbox-hub@main/wall/apple_dusk.jpg",
- "spider": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;c1978e5cec469f66f07efd37d39ec26a",
+ "spider": "https://cdn.jsdelivr.net/gh/Matthew-H92/tvbox-hub@main/jar/spider.jar;md5;551f688cb0134219eb6bb5a56ee18d5c",
  "sites": [
   {
    "key": "QuanPan4K",
@@ -38,7 +38,7 @@
    "quickSearch": 0,
    "changeable": 0,
    "ext": {
-    "json": "https://qist.wyfc.qzz.io/json/SEJY.json"
+    "json": "https://cdn.jsdelivr.net/gh/Matthew-H92/tvbox-hub@main/json/SEJY.json"
    },
    "style": {
     "type": "rect",
@@ -54,7 +54,7 @@
    "quickSearch": 0,
    "changeable": 0,
    "ext": {
-    "json": "https://qist.wyfc.qzz.io/json/XXKT.json"
+    "json": "https://cdn.jsdelivr.net/gh/Matthew-H92/tvbox-hub@main/json/XXKT.json"
    },
    "style": {
     "type": "rect",
@@ -70,7 +70,7 @@
    "quickSearch": 0,
    "changeable": 0,
    "ext": {
-    "json": "https://qist.wyfc.qzz.io/json/CZKT.json"
+    "json": "https://cdn.jsdelivr.net/gh/Matthew-H92/tvbox-hub@main/json/CZKT.json"
    },
    "style": {
     "type": "rect",
@@ -86,7 +86,7 @@
    "quickSearch": 0,
    "changeable": 0,
    "ext": {
-    "json": "https://qist.wyfc.qzz.io/json/GZKT.json"
+    "json": "https://cdn.jsdelivr.net/gh/Matthew-H92/tvbox-hub@main/json/GZKT.json"
    },
    "style": {
     "type": "rect",
