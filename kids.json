@@ -197,15 +197,6 @@
    "changeable": 1
   },
   {
-   "key": "bd",
-   "name": "🎬百度·影视",
-   "type": 1,
-   "api": "https://api.apibdzy.com/api.php/provide/vod/",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 1
-  },
-  {
    "key": "金牌影视",
    "name": "金牌 • 影视",
    "type": 3,
@@ -224,5 +215,5 @@
  ],
  "parses": [],
  "flags": [],
- "warningText": "点左上角站点名/菜单键切换站点：儿童区=少儿教育/兔小贝/童趣/贝乐虎/B站儿童英语/全盘搜4K；影视区=魔都/360/光速/红牛/淘片/速播/大众/百度。"
+ "warningText": "点左上角站点名/菜单键切换站点：儿童区=少儿教育/兔小贝/童趣/贝乐虎/B站儿童英语；影视区=魔都/360/光速/红牛/淘片/速播/大众。"
 }
