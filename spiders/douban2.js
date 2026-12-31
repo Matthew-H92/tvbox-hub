@@ -76,8 +76,8 @@ function pickLine(playUrl) {
   return best;
 }
 
-const SRC_TIMEOUT = 4500;      // 单个采集源请求超时
-const SOFT_WAIT = 3000;        // 详情页最多等这么久就先用已返回的源
+const SRC_TIMEOUT = 9000;      // 单个采集源请求超时
+const SOFT_WAIT = 4000;        // 详情页最多等这么久就先用已返回的源
 const HARD_WAIT = 8500;        // 一个源都没返回时的兜底等待
 const CACHE_TTL = 10 * 60 * 1000;
 
