@@ -13,7 +13,8 @@ const DEFAULT_SOURCES = [
   { name: "红牛", api: "https://www.hongniuzy2.com/api.php/provide/vod/" },
   { name: "淘片", api: "https://taopianapi.com/cjapi/mc/vod/json.html" },
   { name: "速播", api: "https://subocj.com/api.php/provide/vod/" },
-  { name: "大众", api: "https://cdn.dzzyapi.com/api.php/provide/vod/" }
+  { name: "大众", api: "https://cdn.dzzyapi.com/api.php/provide/vod/" },
+  { name: "星光4K", api: "https://xkykmovie.com/api/maccms" }
 ];
 
 const CATS = [
