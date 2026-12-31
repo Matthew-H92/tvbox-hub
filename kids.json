@@ -218,9 +218,132 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "4kzn",
+   "name": "🎞 4K指南",
+   "type": 3,
+   "api": "csp_4KZhinan",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "timeout": 60,
+   "ext": {
+    "site": [
+     "https://4kzn.com"
+    ]
+   }
+  },
+  {
+   "key": "6v",
+   "name": "🎞 六维•4K",
+   "type": 3,
+   "api": "csp_New6v",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "timeout": 60,
+   "ext": {
+    "site": [
+     "https://www.xb6v.com",
+     "https://www.hao6v.org"
+    ]
+   }
+  },
+  {
+   "key": "dyg",
+   "name": "🎞 港湾•4K",
+   "type": 3,
+   "api": "csp_DianYingG",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "timeout": 60,
+   "ext": {
+    "site": [
+     "https://www.dyg123.net",
+     "https://www.dyg123.cc"
+    ]
+   }
+  },
+  {
+   "key": "wogg",
+   "name": "🎞 玩偶•4K",
+   "type": 3,
+   "api": "csp_Wogg",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "timeout": 60,
+   "ext": {
+    "site": [
+     "https://www.wogg.live",
+     "https://woggpan.888484.xyz",
+     "https://wogg.xxooo.cf",
+     "https://woggpan.xxooo.cf"
+    ]
+   }
+  },
+  {
+   "key": "pomo",
+   "name": "🎞 泡沫•4K",
+   "type": 3,
+   "api": "csp_Pomo",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "timeout": 60,
+   "ext": {
+    "site": [
+     "https://pomo.mom",
+     "https://pomo4k.mom",
+     "https://www.omo1.cc",
+     "https://www.omo2.cc",
+     "https://www.omo3.cc"
+    ]
+   }
+  },
+  {
+   "key": "ky",
+   "name": "🎞 快映•4K",
+   "type": 3,
+   "api": "csp_PanWebShare",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "timeout": 60,
+   "ext": {
+    "site": [
+     "http://xsayang.fun",
+     "http://38.76.197.172:12521"
+    ]
+   }
+  },
+  {
+   "key": "moli",
+   "name": "🎞 茉莉•4K",
+   "type": 3,
+   "api": "csp_HDmoli",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "timeout": 60,
+   "ext": {
+    "site": [
+     "https://www.hdmoli.com",
+     "https://www.hdmoli.pro"
+    ]
+   }
   }
  ],
  "parses": [],
  "flags": [],
- "warningText": "🍿豆瓣荐片：榜单来自豆瓣，点开自动并发搜 魔都/360/光速/红牛/淘片/速播/大众 七个源，按源分线路选播。其余为儿童区与直连影视源。"
+ "warningText": "🍿豆瓣荐片：榜单来自豆瓣，点开并发搜 魔都/360/光速/红牛/淘片/速播/大众/星光4K 八个源，按源分线路选播。🎞 4K指南/六维/港湾/玩偶/泡沫/快映/茉莉 为 4K 网盘/APP 站点。"
 }
