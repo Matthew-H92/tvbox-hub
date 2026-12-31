@@ -15,9 +15,9 @@
   },
   {
    "key": "QuanPan4K",
-   "name": "🌸全盘搜4K·网盘",
+   "name": "🔍夸克盘搜",
    "type": 3,
-   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/Matthew-H92/tvbox-hub/main/spiders/quanpan.js",
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/Matthew-H92/tvbox-hub/main/spiders/qkpan.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
