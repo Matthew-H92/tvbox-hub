@@ -26,6 +26,11 @@ function clean(text) {
   return String(text || "").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'");
 }
 
+// 分P名里若含 # 或 $ 会切坏 vod_play_url（FongMi 按 # 拆集、按 $ 拆名/地址），详情页直接崩，这里换成全角
+function safeName(text) {
+  return clean(text).replace(/\$/g, "＄").replace(/#/g, "＃").replace(/[\r\n]+/g, " ").trim();
+}
+
 function fixPic(pic) {
   const p = String(pic || "");
   if (!p) return "";
@@ -70,7 +75,7 @@ export default class Bili extends Spider {
     const data = (r && r.data) || {};
     const list = (data.result || []).filter(it => it && it.bvid).map(it => ({
       vod_id: it.bvid,
-      vod_name: clean(it.title),
+      vod_name: safeName(it.title),
       vod_pic: fixPic(it.pic),
       vod_remarks: (it.author || "") + " · " + (it.duration || ""),
       vod_content: (it.description || "").slice(0, 200)
@@ -107,10 +112,10 @@ export default class Bili extends Spider {
       const r = await net.json("https://api.bilibili.com/x/web-interface/view?bvid=" + encodeURIComponent(bv), { headers: H });
       const d = (r && r.data) || {};
       const pages = (d.pages || []);
-      const eps = pages.map(p => clean(p.part || ("P" + p.page)) + "$" + bv + "|" + p.cid);
+      const eps = pages.map(p => safeName(p.part || ("P" + p.page)) + "$" + bv + "|" + p.cid);
       list.push({
         vod_id: bv,
-        vod_name: clean(d.title),
+        vod_name: safeName(d.title),
         vod_pic: fixPic(d.pic),
         vod_content: "UP主：" + ((d.owner || {}).name || "") + "\n" + clean(d.desc || "").slice(0, 400),
         vod_remarks: pages.length + " 个分P",
