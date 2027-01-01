@@ -225,7 +225,7 @@ export default class QuarkPan extends Spider {
   }
 
   async quarkToken(shareId, passcode) {
-    const j = await this.qJson("https://drive-h.quark.cn/1/clouddrive/share/sharepage/token?pr=ucpro&fr=pc&uc_param_str=", {
+    const j = await this.qJson("https://drive-pc.quark.cn/1/clouddrive/share/sharepage/token?pr=ucpro&fr=pc&uc_param_str=", {
       method: "POST", headers: this.qHeaders(false), data: { pwd_id: shareId, passcode: passcode || "" }
     });
     const st = j && j.data && j.data.stoken;
@@ -237,7 +237,7 @@ export default class QuarkPan extends Spider {
 
   async quarkCatalog(shareId, passcode) {
     const stoken = await this.quarkToken(shareId, passcode);
-    const st = stoken.replace(/\+/g, "-").replace(/\//g, "_");
+    const st = stoken;
     const list = [], seen = {};
     const queue = ["0"];
     let guard = 0;
@@ -250,7 +250,7 @@ export default class QuarkPan extends Spider {
           "pdir_fid=" + encodeURIComponent(pdir), "force=0", "_page=" + page, "_size=200",
           "_fetch_total=1", "_sort=" + encodeURIComponent("file_type:asc,file_name:asc")
         ].join("&");
-        const j = await this.qJson("https://drive-h.quark.cn/1/clouddrive/share/sharepage/detail?" + q, { headers: this.qHeaders(false) });
+        const j = await this.qJson("https://drive-pc.quark.cn/1/clouddrive/share/sharepage/detail?" + q, { headers: this.qHeaders(false) });
         const arr = (j && j.data && j.data.list) || [];
         for (const it of arr) {
           if (it.dir) { queue.push(it.fid); continue; }
@@ -431,7 +431,7 @@ export default class QuarkPan extends Spider {
     const cat = await this.quarkCatalog(it.shareId, it.passcode);
     if (!cat.list.length) throw new Error("该分享里没有视频文件");
     const cover = await this.coverOf(it.name);
-    const eps = cat.list.map(f => f.name + "$qkp|" + it.shareId + "|" + it.passcode + "|" + f.fid + "|" + f.ft + "|" + f.pdir + "|" + cat.stoken);
+    const eps = cat.list.map(f => String(f.name).replace(/\$/g, "＄").replace(/#/g, "＃") + "$qkp|" + it.shareId + "|" + it.passcode + "|" + f.fid + "|" + f.ft + "|" + f.pdir + "|" + cat.stoken);
     return {
       list: [{
         vod_id: id,
@@ -463,16 +463,22 @@ export default class QuarkPan extends Spider {
   async qSave(ref) {
     const toFid = await this.qFolder();
     if (!toFid || toFid === "0") throw new Error("夸克缓存目录创建失败（Cookie 可能失效）");
-    const base = "https://drive-h.quark.cn/1/clouddrive/";
     const q = "pr=ucpro&fr=pc&uc_param_str=";
-    const st = String(ref.st || "").replace(/\+/g, "-").replace(/\//g, "_");
-    const j = await this.qJson(base + "share/sharepage/save?" + q, {
-      method: "POST", headers: this.qHeaders(true),
-      data: { fid_list: [ref.fid], fid_token_list: [ref.ft], pdir_fid: ref.pdir || "0", pwd_id: ref.sid, scene: "link", stoken: st, to_pdir_fid: toFid }
-    });
-    if (!j || (j.code != null && Number(j.code) !== 0) || (j.status != null && Number(j.status) !== 200)) {
-      throw new Error("夸克转存失败：" + ((j && (j.message || j.msg)) || ""));
+    const st = String(ref.st || "");
+    // stoken 必须原样（base64 原字符），不能把 +/ 换成 -_；域名按 drive-pc → drive-h → drive.quark 依次试
+    const hosts = ["https://drive-pc.quark.cn/1/clouddrive/", "https://drive-h.quark.cn/1/clouddrive/", "https://drive.quark.cn/1/clouddrive/"];
+    let j = null, base = hosts[0], errMsg = "";
+    for (const h of hosts) {
+      j = await this.qJson(h + "share/sharepage/save?" + q, {
+        method: "POST", headers: this.qHeaders(true),
+        data: { fid_list: [ref.fid], fid_token_list: [ref.ft], pdir_fid: ref.pdir || "0", pwd_id: ref.sid, scene: "link", stoken: st, to_pdir_fid: toFid }
+      });
+      if (j && (j.code == null || Number(j.code) === 0) && (j.status == null || Number(j.status) === 200)) { base = h; errMsg = ""; break; }
+      errMsg = (j && (j.message || j.msg)) || "网络异常";
+      base = h;
+      if (h === hosts[hosts.length - 1]) break;
     }
+    if (errMsg) throw new Error("夸克转存失败：" + errMsg);
     const pick = (o) => {
       const d = o && o.data;
       const cands = [d, d && d.task_resp && d.task_resp.data];
